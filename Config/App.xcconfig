@@ -1,0 +1,9 @@
+// Identity of the App Store version. To run the app on your own iPhone, copy
+// Local.example.xcconfig to Local.xcconfig and change that file, not this one.
+APP_BUNDLE_ID = com.wawwo.echobike
+ICLOUD_CONTAINER = iCloud.com.wawwo.echobike
+APP_ENTITLEMENTS = EchoBike/EchoBike.entitlements
+DEVELOPMENT_TEAM = G6T2M37GEQ
+CODE_SIGN_STYLE = Automatic
+
+#include? "Local.xcconfig"

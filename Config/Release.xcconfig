@@ -1,0 +1,5 @@
+// App Store builds only.
+#include "App.xcconfig"
+APP_SIGN_STYLE = Manual
+APP_SIGN_IDENTITY = Apple Distribution
+APP_PROFILE = Echo Bike App Store

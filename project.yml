@@ -1,0 +1,75 @@
+name: EchoBike
+options:
+  bundleIdPrefix: com.wawwo
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  EchoCore:
+    path: EchoCore
+configFiles:
+  Debug: Config/App.xcconfig
+  Release: Config/Release.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  EchoBike:
+    type: application
+    platform: iOS
+    sources:
+      - path: EchoBike
+    dependencies:
+      - package: EchoCore
+    info:
+      path: EchoBike/Info.plist
+      properties:
+        CFBundleDisplayName: Fan Bike
+        UILaunchScreen:
+          UIColorName: ""
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSBluetoothAlwaysUsageDescription: Fan Bike reads your heart rate from your watch or armband during a ride.
+        NSHealthUpdateUsageDescription: Saves each ride as an indoor cycling workout, with the heart rate recorded during it.
+        NSHealthShareUsageDescription: Reads back the heart rate this app saved, so your ride history is complete on a new phone.
+        UIBackgroundModes: [bluetooth-central]
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        ICloudContainer: $(ICLOUD_CONTAINER)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        CODE_SIGN_ENTITLEMENTS: $(APP_ENTITLEMENTS)
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Release:
+          CODE_SIGN_STYLE: $(APP_SIGN_STYLE)
+          CODE_SIGN_IDENTITY: $(APP_SIGN_IDENTITY)
+          PROVISIONING_PROFILE_SPECIFIER: $(APP_PROFILE)
+  EchoBikeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: EchoBikeUITests
+    dependencies:
+      - target: EchoBike
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).uitests
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  EchoBike:
+    build:
+      targets:
+        EchoBike: all
+        EchoBikeUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [EchoBikeUITests]
+    archive:
+      config: Release
